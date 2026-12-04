@@ -333,7 +333,7 @@ where
 
 		fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 			f.write_str("one of ")?;
-			f.write_str(r#""rsa:2048", "rsa:2048:exportable", "rsa-hsm:2048", "#)?;
+			f.write_str(r#""rsa:3072", "rsa:3072:exportable", "rsa-hsm:3072", "#)?;
 			f.write_str(r#""rsa:4096", "rsa:4096:exportable", "rsa-hsm:4096", "#)?;
 			f.write_str(r#""ec:p256", "ec:p256:exportable", "ec-hsm:p256", "#)?;
 			f.write_str(r#""ec:p384", "ec:p384:exportable", "ec-hsm:p384", "#)?;
@@ -343,9 +343,9 @@ where
 
 		fn visit_str<E>(self, s: &str) -> Result<Self::Value, E> where E: serde::de::Error {
 			Ok(match s {
-				"rsa:2048" => azure::key_vault::CreateCsrKeyType::Rsa { num_bits: 2048, exportable: false },
-				"rsa:2048:exportable" => azure::key_vault::CreateCsrKeyType::Rsa { num_bits: 2048, exportable: true },
-				"rsa-hsm:2048" => azure::key_vault::CreateCsrKeyType::RsaHsm { num_bits: 2048 },
+				"rsa:3072" => azure::key_vault::CreateCsrKeyType::Rsa { num_bits: 3072, exportable: false },
+				"rsa:3072:exportable" => azure::key_vault::CreateCsrKeyType::Rsa { num_bits: 3072, exportable: true },
+				"rsa-hsm:3072" => azure::key_vault::CreateCsrKeyType::RsaHsm { num_bits: 3072 },
 				"rsa:4096" => azure::key_vault::CreateCsrKeyType::Rsa { num_bits: 4096, exportable: false },
 				"rsa:4096:exportable" => azure::key_vault::CreateCsrKeyType::Rsa { num_bits: 4096, exportable: true },
 				"rsa-hsm:4096" => azure::key_vault::CreateCsrKeyType::RsaHsm { num_bits: 4096 },
